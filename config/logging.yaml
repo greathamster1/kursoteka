@@ -1,0 +1,28 @@
+# Рівень кожного модуля змінюється тут або змінною середовища LOG_LEVEL, без правок у коді.
+#   ERROR    критичні збої: база недоступна, пакет не записано
+#   WARNING  те, що насторожує: повільний запит, робота без кешу, черга заповнюється
+#   INFO     корисна статистика: записані пакети, пошукові запити та їхній статус
+#   DEBUG    деталі: кожне звернення до бази з часом відповіді й номером вузла
+version: 1
+disable_existing_loggers: false
+formatters:
+  line:
+    format: "%(asctime)s %(levelname)-7s %(name)-14s %(message)s"
+handlers:
+  console:
+    class: logging.StreamHandler
+    formatter: line
+  file:
+    (): app.logs.ResilientFileHandler
+    formatter: line
+root:
+  level: WARNING
+  handlers: [console, file]
+loggers:
+  app: {level: INFO}
+  db.mongo: {level: INFO}
+  db.search: {level: INFO}
+  db.graph: {level: INFO}
+  db.cache: {level: INFO}
+  db.queue: {level: INFO}
+  opensearch: {level: ERROR}
