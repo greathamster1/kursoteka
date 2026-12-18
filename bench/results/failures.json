@@ -1,0 +1,985 @@
+{
+ "mongo2": {
+  "before": {
+   "rates": {
+    "node1": 662,
+    "node2": 651,
+    "node3": 653
+   },
+   "queues": {
+    "node1": 0,
+    "node2": 0,
+    "node3": 0,
+    "search": 0,
+    "graph": 0
+   },
+   "rate": {
+    "node1": 735,
+    "node2": 750,
+    "node3": 715
+   },
+   "docs": {
+    "node1": 315165,
+    "node2": 317284,
+    "node3": 307051
+   },
+   "saved": 469750,
+   "accepted": 469750,
+   "search_docs": 469250,
+   "up": {
+    "node1": true,
+    "node2": true,
+    "node3": true,
+    "search": true,
+    "graph": true,
+    "queue": true,
+    "cache": true,
+    "writer": true,
+    "log": true
+   }
+  },
+  "during": {
+   "rates": {
+    "node1": 668,
+    "node2": 0,
+    "node3": 653
+   },
+   "queues": {
+    "node1": 0,
+    "node2": 12819,
+    "node3": 0,
+    "search": 0,
+    "graph": 0
+   },
+   "rate": {
+    "node1": 667,
+    "node2": 0,
+    "node3": 638
+   },
+   "docs": {
+    "node1": 328542,
+    "node2": 317970,
+    "node3": 320097
+   },
+   "saved": 483459,
+   "accepted": 489750,
+   "search_docs": 488050,
+   "up": {
+    "node1": true,
+    "node2": false,
+    "node3": true,
+    "search": true,
+    "graph": true,
+    "queue": true,
+    "cache": true,
+    "writer": true,
+    "log": true
+   }
+  },
+  "user_sees": {
+   "пошук": {
+    "http": 200,
+    "total": 27073,
+    "source": "OpenSearch",
+    "ms": 17.0,
+    "notice": null
+   },
+   "пошук за навичкою": {
+    "http": 200,
+    "total": 40053,
+    "source": "OpenSearch",
+    "ms": 13.9,
+    "notice": null
+   },
+   "каталог": {
+    "http": 200,
+    "total": 182341,
+    "source": "OpenSearch",
+    "ms": 116.2,
+    "notice": null
+   },
+   "картки": {
+    "asked": 20,
+    "ok": 20,
+    "served_by": [
+     "node1",
+     "node3"
+    ]
+   },
+   "рекомендації": {
+    "http": 200,
+    "found": 6,
+    "notice": null
+   }
+  },
+  "recovery_s": 7.6,
+  "after": {
+   "accepted": 498750,
+   "primary": 498750,
+   "replicas": 498750,
+   "search": 498750,
+   "lost": 0,
+   "nodes": {
+    "node1": [
+     172753,
+     161822,
+     0
+    ],
+    "node2": [
+     164175,
+     172753,
+     0
+    ],
+    "node3": [
+     161822,
+     164175,
+     0
+    ]
+   }
+  }
+ },
+ "cache": {
+  "before": {
+   "rates": {
+    "node1": 668,
+    "node2": 669,
+    "node3": 658
+   },
+   "queues": {
+    "node1": 0,
+    "node2": 0,
+    "node3": 0,
+    "search": 0,
+    "graph": 0
+   },
+   "rate": {
+    "node1": 671,
+    "node2": 644,
+    "node3": 685
+   },
+   "docs": {
+    "node1": 343197,
+    "node2": 345590,
+    "node3": 334513
+   },
+   "saved": 511650,
+   "accepted": 511650,
+   "search_docs": 509912,
+   "up": {
+    "node1": true,
+    "node2": true,
+    "node3": true,
+    "search": true,
+    "graph": true,
+    "queue": true,
+    "cache": true,
+    "writer": true,
+    "log": true
+   }
+  },
+  "during": {
+   "rates": {
+    "node1": 672,
+    "node2": 678,
+    "node3": 650
+   },
+   "queues": {
+    "node1": 0,
+    "node2": 0,
+    "node3": 0,
+    "search": 0,
+    "graph": 0
+   },
+   "rate": {
+    "node1": 646,
+    "node2": 687,
+    "node3": 667
+   },
+   "docs": {
+    "node1": 356589,
+    "node2": 359176,
+    "node3": 347535
+   },
+   "saved": 531650,
+   "accepted": 531650,
+   "search_docs": 531047,
+   "up": {
+    "node1": true,
+    "node2": true,
+    "node3": true,
+    "search": true,
+    "graph": true,
+    "queue": true,
+    "cache": false,
+    "writer": true,
+    "log": true
+   }
+  },
+  "user_sees": {
+   "пошук": {
+    "http": 200,
+    "total": 29405,
+    "source": "OpenSearch",
+    "ms": 26.8,
+    "notice": null
+   },
+   "пошук за навичкою": {
+    "http": 200,
+    "total": 43408,
+    "source": "OpenSearch",
+    "ms": 16.2,
+    "notice": null
+   },
+   "каталог": {
+    "http": 200,
+    "total": 197382,
+    "source": "OpenSearch",
+    "ms": 36.7,
+    "notice": null
+   },
+   "картки": {
+    "asked": 20,
+    "ok": 20,
+    "served_by": [
+     "node1",
+     "node2",
+     "node3"
+    ]
+   },
+   "рекомендації": {
+    "http": 200,
+    "found": 6,
+    "notice": null
+   }
+  },
+  "recovery_s": 3.6,
+  "after": {
+   "accepted": 536150,
+   "primary": 536150,
+   "replicas": 536150,
+   "search": 536150,
+   "lost": 0,
+   "nodes": {
+    "node1": [
+     185668,
+     173905,
+     0
+    ],
+    "node2": [
+     176577,
+     185668,
+     0
+    ],
+    "node3": [
+     173905,
+     176577,
+     0
+    ]
+   }
+  }
+ },
+ "graph": {
+  "before": {
+   "rates": {
+    "node1": 671,
+    "node2": 677,
+    "node3": 651
+   },
+   "queues": {
+    "node1": 61,
+    "node2": 65,
+    "node3": 74,
+    "search": 100,
+    "graph": 4
+   },
+   "rate": {
+    "node1": 664,
+    "node2": 658,
+    "node3": 752
+   },
+   "docs": {
+    "node1": 368553,
+    "node2": 371254,
+    "node3": 359367
+   },
+   "saved": 549585,
+   "accepted": 549650,
+   "search_docs": 548850,
+   "up": {
+    "node1": true,
+    "node2": true,
+    "node3": true,
+    "search": true,
+    "graph": true,
+    "queue": true,
+    "cache": true,
+    "writer": true,
+    "log": true
+   }
+  },
+  "during": {
+   "rates": {
+    "node1": 662,
+    "node2": 677,
+    "node3": 650
+   },
+   "queues": {
+    "node1": 64,
+    "node2": 67,
+    "node3": 69,
+    "search": 100,
+    "graph": 556
+   },
+   "rate": {
+    "node1": 694,
+    "node2": 591,
+    "node3": 722
+   },
+   "docs": {
+    "node1": 381262,
+    "node2": 384099,
+    "node3": 371808
+   },
+   "saved": 568583,
+   "accepted": 568650,
+   "search_docs": 567350,
+   "up": {
+    "node1": true,
+    "node2": true,
+    "node3": true,
+    "search": true,
+    "graph": false,
+    "queue": true,
+    "cache": true,
+    "writer": true,
+    "log": true
+   }
+  },
+  "user_sees": {
+   "пошук": {
+    "http": 200,
+    "total": 31548,
+    "source": "OpenSearch",
+    "ms": 35.7,
+    "notice": null
+   },
+   "пошук за навичкою": {
+    "http": 200,
+    "total": 46589,
+    "source": "OpenSearch",
+    "ms": 46.6,
+    "notice": null
+   },
+   "каталог": {
+    "http": 200,
+    "total": 211651,
+    "source": "OpenSearch",
+    "ms": 58.9,
+    "notice": null
+   },
+   "картки": {
+    "asked": 20,
+    "ok": 20,
+    "served_by": [
+     "node1",
+     "node2",
+     "node3"
+    ]
+   },
+   "рекомендації": {
+    "http": 200,
+    "found": 0,
+    "notice": "Рекомендації тимчасово недоступні. Пошук і картки курсів працюють."
+   }
+  },
+  "recovery_s": 4.5,
+  "after": {
+   "accepted": 574550,
+   "primary": 574550,
+   "replicas": 574550,
+   "search": 574550,
+   "lost": 0,
+   "nodes": {
+    "node1": [
+     198911,
+     186365,
+     0
+    ],
+    "node2": [
+     189274,
+     198911,
+     0
+    ],
+    "node3": [
+     186365,
+     189274,
+     0
+    ]
+   }
+  }
+ },
+ "opensearch": {
+  "before": {
+   "rates": {
+    "node1": 656,
+    "node2": 681,
+    "node3": 658
+   },
+   "queues": {
+    "node1": 0,
+    "node2": 0,
+    "node3": 0,
+    "search": 0,
+    "graph": 0
+   },
+   "rate": {
+    "node1": 666,
+    "node2": 681,
+    "node3": 653
+   },
+   "docs": {
+    "node1": 393965,
+    "node2": 396936,
+    "node3": 384199
+   },
+   "saved": 587550,
+   "accepted": 587550,
+   "search_docs": 586918,
+   "up": {
+    "node1": true,
+    "node2": true,
+    "node3": true,
+    "search": true,
+    "graph": true,
+    "queue": true,
+    "cache": true,
+    "writer": true,
+    "log": true
+   }
+  },
+  "during": {
+   "rates": {
+    "node1": 666,
+    "node2": 676,
+    "node3": 658
+   },
+   "queues": {
+    "node1": 0,
+    "node2": 0,
+    "node3": 0,
+    "search": 19000,
+    "graph": 0
+   },
+   "rate": {
+    "node1": 660,
+    "node2": 675,
+    "node3": 662
+   },
+   "docs": {
+    "node1": 407271,
+    "node2": 410481,
+    "node3": 397348
+   },
+   "saved": 607550,
+   "accepted": 607550,
+   "search_docs": 586918,
+   "up": {
+    "node1": true,
+    "node2": true,
+    "node3": true,
+    "search": false,
+    "graph": true,
+    "queue": true,
+    "cache": true,
+    "writer": true,
+    "log": true
+   }
+  },
+  "user_sees": {
+   "пошук": {
+    "http": 200,
+    "total": 900,
+    "source": "MongoDB (запасний шлях)",
+    "ms": 14.8,
+    "notice": "Повнотекстовий пошук тимчасово недоступний. Показано курси з навичкою: Аналіз даних."
+   },
+   "пошук за навичкою": {
+    "http": 200,
+    "total": 46589,
+    "source": "кеш",
+    "ms": 0.7,
+    "notice": null
+   },
+   "каталог": {
+    "http": 200,
+    "total": 211651,
+    "source": "кеш",
+    "ms": 0.7,
+    "notice": null
+   },
+   "картки": {
+    "asked": 20,
+    "ok": 20,
+    "served_by": [
+     "node1",
+     "node2",
+     "node3"
+    ]
+   },
+   "рекомендації": {
+    "http": 200,
+    "found": 6,
+    "notice": null
+   }
+  },
+  "recovery_s": 120.2,
+  "after": {
+   "accepted": 726756,
+   "primary": 726756,
+   "replicas": 726756,
+   "search": 726756,
+   "lost": 0,
+   "nodes": {
+    "node1": [
+     251497,
+     235680,
+     0
+    ],
+    "node2": [
+     239579,
+     251497,
+     0
+    ],
+    "node3": [
+     235680,
+     239579,
+     0
+    ]
+   }
+  }
+ },
+ "queue": {
+  "before": {
+   "rates": {
+    "node1": 664,
+    "node2": 677,
+    "node3": 657
+   },
+   "queues": {
+    "node1": 65,
+    "node2": 203,
+    "node3": 0,
+    "search": 200,
+    "graph": 0
+   },
+   "rate": {
+    "node1": 658,
+    "node2": 465,
+    "node3": 674
+   },
+   "docs": {
+    "node1": 496054,
+    "node2": 499976,
+    "node3": 484079
+   },
+   "saved": 740054,
+   "accepted": 740156,
+   "search_docs": 738427,
+   "up": {
+    "node1": true,
+    "node2": true,
+    "node3": true,
+    "search": true,
+    "graph": true,
+    "queue": true,
+    "cache": true,
+    "writer": true,
+    "log": true
+   }
+  },
+  "during": {
+   "rates": {
+    "node1": 0,
+    "node2": 0,
+    "node3": 0
+   },
+   "queues": {
+    "node1": 65,
+    "node2": 203,
+    "node3": 0,
+    "search": 200,
+    "graph": 0
+   },
+   "rate": {
+    "node1": 0,
+    "node2": 0,
+    "node3": 0
+   },
+   "docs": {
+    "node1": 496453,
+    "node2": 500582,
+    "node3": 484477
+   },
+   "saved": 740756,
+   "accepted": 740156,
+   "search_docs": 740756,
+   "up": {
+    "node1": true,
+    "node2": true,
+    "node3": true,
+    "search": true,
+    "graph": true,
+    "queue": false,
+    "cache": true,
+    "writer": false,
+    "log": true
+   }
+  },
+  "user_sees": {
+   "пошук": {
+    "http": 200,
+    "total": 40910,
+    "source": "OpenSearch",
+    "ms": 18.8,
+    "notice": null
+   },
+   "пошук за навичкою": {
+    "http": 200,
+    "total": 60712,
+    "source": "OpenSearch",
+    "ms": 26.1,
+    "notice": null
+   },
+   "каталог": {
+    "http": 200,
+    "total": 275579,
+    "source": "OpenSearch",
+    "ms": 114.4,
+    "notice": null
+   },
+   "картки": {
+    "asked": 20,
+    "ok": 20,
+    "served_by": [
+     "node1",
+     "node2",
+     "node3"
+    ]
+   },
+   "рекомендації": {
+    "http": 200,
+    "found": 6,
+    "notice": null
+   }
+  },
+  "recovery_s": 9.5,
+  "after": {
+   "accepted": 750356,
+   "primary": 750356,
+   "replicas": 750356,
+   "search": 750356,
+   "lost": 0,
+   "nodes": {
+    "node1": [
+     259611,
+     243283,
+     0
+    ],
+    "node2": [
+     247462,
+     259611,
+     0
+    ],
+    "node3": [
+     243283,
+     247462,
+     0
+    ]
+   }
+  }
+ },
+ "writer": {
+  "before": {
+   "rates": {
+    "node1": 702,
+    "node2": 678,
+    "node3": 653
+   },
+   "queues": {
+    "node1": 0,
+    "node2": 0,
+    "node3": 0,
+    "search": 0,
+    "graph": 0
+   },
+   "rate": {
+    "node1": 664,
+    "node2": 698,
+    "node3": 641
+   },
+   "docs": {
+    "node1": 511386,
+    "node2": 515664,
+    "node3": 499062
+   },
+   "saved": 763056,
+   "accepted": 763056,
+   "search_docs": 761023,
+   "up": {
+    "node1": true,
+    "node2": true,
+    "node3": true,
+    "search": true,
+    "graph": true,
+    "queue": true,
+    "cache": true,
+    "writer": true,
+    "log": true
+   }
+  },
+  "during": {
+   "rates": {
+    "node1": 0,
+    "node2": 0,
+    "node3": 0
+   },
+   "queues": {
+    "node1": 12823,
+    "node2": 12847,
+    "node3": 12530,
+    "search": 19100,
+    "graph": 565
+   },
+   "rate": {
+    "node1": 0,
+    "node2": 0,
+    "node3": 0
+   },
+   "docs": {
+    "node1": 512045,
+    "node2": 516357,
+    "node3": 499710
+   },
+   "saved": 764056,
+   "accepted": 783156,
+   "search_docs": 764056,
+   "up": {
+    "node1": true,
+    "node2": true,
+    "node3": true,
+    "search": true,
+    "graph": true,
+    "queue": true,
+    "cache": true,
+    "writer": false,
+    "log": true
+   }
+  },
+  "user_sees": {
+   "пошук": {
+    "http": 200,
+    "total": 42162,
+    "source": "OpenSearch",
+    "ms": 14.4,
+    "notice": null
+   },
+   "пошук за навичкою": {
+    "http": 200,
+    "total": 60712,
+    "source": "кеш",
+    "ms": 1.1,
+    "notice": null
+   },
+   "каталог": {
+    "http": 200,
+    "total": 275579,
+    "source": "кеш",
+    "ms": 0.4,
+    "notice": null
+   },
+   "картки": {
+    "asked": 20,
+    "ok": 20,
+    "served_by": [
+     "node1",
+     "node2",
+     "node3"
+    ]
+   },
+   "рекомендації": {
+    "http": 200,
+    "found": 6,
+    "notice": null
+   }
+  },
+  "recovery_s": 16.4,
+  "after": {
+   "accepted": 800556,
+   "primary": 800556,
+   "replicas": 800556,
+   "search": 800556,
+   "lost": 0,
+   "nodes": {
+    "node1": [
+     276950,
+     259661,
+     0
+    ],
+    "node2": [
+     263945,
+     276950,
+     0
+    ],
+    "node3": [
+     259661,
+     263945,
+     0
+    ]
+   }
+  }
+ },
+ "overflow_spill": {
+  "alert": {
+   "queue": "node2",
+   "title": "Вузол 2",
+   "fill": 0.933,
+   "can_handoff": true
+  },
+  "allowed_rate_at_alert": 201,
+  "answer": {
+   "mode": "spill"
+  },
+  "after_choice": {
+   "queue": 0,
+   "mode": "spill",
+   "spill_mb": 4.98,
+   "handoff": {
+    "node1": 0,
+    "node2": 0,
+    "node3": 0
+   },
+   "allowed_rate": 1500
+  },
+  "recovery_s": 10.1,
+  "after": {
+   "accepted": 854207,
+   "primary": 854207,
+   "replicas": 854207,
+   "search": 854207,
+   "lost": 0,
+   "nodes": {
+    "node1": [
+     295431,
+     277071,
+     0
+    ],
+    "node2": [
+     281705,
+     295431,
+     0
+    ],
+    "node3": [
+     277071,
+     281705,
+     0
+    ]
+   }
+  }
+ },
+ "overflow_handoff": {
+  "alert": {
+   "queue": "node2",
+   "title": "Вузол 2",
+   "fill": 0.914,
+   "can_handoff": true
+  },
+  "allowed_rate_at_alert": 259,
+  "answer": {
+   "mode": "handoff"
+  },
+  "after_choice": {
+   "queue": 196,
+   "mode": "handoff",
+   "spill_mb": 0.0,
+   "handoff": {
+    "node1": 7105,
+    "node2": 0,
+    "node3": 7070
+   },
+   "allowed_rate": 1500
+  },
+  "recovery_s": 4.0,
+  "after": {
+   "accepted": 899319,
+   "primary": 899319,
+   "replicas": 899319,
+   "search": 899319,
+   "lost": 0,
+   "nodes": {
+    "node1": [
+     310869,
+     291730,
+     0
+    ],
+    "node2": [
+     296720,
+     310869,
+     0
+    ],
+    "node3": [
+     291730,
+     296720,
+     0
+    ]
+   }
+  }
+ },
+ "overflow_clear": {
+  "alert": {
+   "queue": "node2",
+   "title": "Вузол 2",
+   "fill": 0.917,
+   "can_handoff": true
+  },
+  "allowed_rate_at_alert": 250,
+  "answer": {
+   "dropped": 9314
+  },
+  "after_choice": {
+   "queue": 6870,
+   "mode": "normal",
+   "spill_mb": 0.0,
+   "handoff": {
+    "node1": 0,
+    "node2": 0,
+    "node3": 0
+   },
+   "allowed_rate": 939
+  },
+  "recovery_s": 4.0,
+  "after": {
+   "accepted": 943854,
+   "primary": 939334,
+   "replicas": 939168,
+   "search": 943854,
+   "lost": 4520,
+   "nodes": {
+    "node1": [
+     326330,
+     306036,
+     0
+    ],
+    "node2": [
+     306968,
+     321644,
+     0
+    ],
+    "node3": [
+     306036,
+     311488,
+     0
+    ]
+   }
+  }
+ }
+}
