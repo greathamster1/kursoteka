@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Курсотека</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='none' stroke-width='7'><path stroke='%23257de0' d='M16 5a11 11 0 0 1 9.5 16.5'/><path stroke='%23f47230' d='M25.5 21.5a11 11 0 0 1-19 0'/><path stroke='%2300b894' d='M6.5 21.5A11 11 0 0 1 16 5'/></g></svg>">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/catalog"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke-width="6"><path stroke="var(--n1)" d="M16 5a11 11 0 0 1 9.5 16.5"/><path stroke="var(--n2)" d="M25.5 21.5a11 11 0 0 1-19 0"/><path stroke="var(--n3)" d="M6.5 21.5A11 11 0 0 1 16 5"/></g></svg>Курсотека</a>
+  <nav><a href="#/catalog">Каталог</a><a href="#/paths">Шлях до професії</a><a href="#/system">Система</a></nav>
+  <p class="pulse" id="pulse" role="status">З'єднуємося з системою</p>
+</header>
+
+<main id="catalog" class="view">
+  <form class="filters" id="filters">
+    <label>Ціна, $<span class="pair"><input name="price_min" type="number" min="0" placeholder="від"><input name="price_max" type="number" min="0" placeholder="до"></span></label>
+    <label>Тривалість, год<span class="pair"><input name="hours_min" type="number" min="1" placeholder="від"><input name="hours_max" type="number" min="1" placeholder="до"></span></label>
+    <label>Напрям<select name="category"><option value="">Усі напрями</option></select></label>
+    <label>Рівень<select name="level"><option value="">Будь-який</option><option value="Beginner">Початковий</option><option value="Intermediate">Середній</option><option value="Advanced">Поглиблений</option></select></label>
+    <label>Мова<select name="language"><option value="">Будь-яка</option><option value="uk">Українська</option><option value="en">Англійська</option><option value="pl">Польська</option></select></label>
+    <label>Рейтинг<select name="rating_min"><option value="">Будь-який</option><option value="4">від 4,0</option><option value="4.5">від 4,5</option><option value="4.8">від 4,8</option></select></label>
+    <button type="reset">Скинути фільтри</button>
+  </form>
+  <section class="results">
+    <form id="searchform" role="search"><input id="q" type="search" placeholder="Наприклад: аналіз даних, Docker, ім'я викладача" aria-label="Пошук курсів"><button>Знайти</button></form>
+    <div class="summary"><p id="summary"></p>
+      <label>Сортування <select id="sort"><option value="">Автоматично</option><option value="relevance">За відповідністю</option><option value="price_desc">Спершу дорожчі</option><option value="price_asc">Спершу дешевші</option><option value="rating">За рейтингом</option><option value="duration_desc">Спершу довші</option><option value="new">Спершу нові</option></select></label></div>
+    <p class="notice" id="notice" hidden></p>
+    <ol id="items" class="items"></ol>
+    <div class="pager" id="pager"></div>
+  </section>
+</main>
+
+<main id="paths" class="view" hidden>
+  <section class="pathhead"><h1>Що вивчити, щоб змінити професію</h1>
+    <p>Граф навичок показує, що на чому тримається. Починайте зліва: до кожної навички підібрано курс із найвищим рейтингом.</p>
+    <div class="chips" id="professions"></div></section>
+  <div id="path" class="path"></div>
+</main>
+
+<main id="system" class="view system" hidden>
+  <div id="alerts"></div>
+  <section class="panel controls">
+    <h2>Навантаження</h2>
+    <div class="dial"><label for="write">Запис курсів</label><output id="write-v">0</output><input id="write" type="range" min="0" max="100"><small>курсів за секунду, до 5 000</small></div>
+    <div class="dial"><label for="read">Читання у фоні</label><output id="read-v">0</output><input id="read" type="range" min="0" max="100"><small>запитів за секунду, до 500</small></div>
+    <div class="dial"><label for="update">Зміни цін у фоні</label><output id="update-v">0</output><input id="update" type="range" min="0" max="100"><small>змін за секунду, до 200</small></div>
+    <p class="pressure" id="pressure"></p>
+    <label class="limit">Місткість черги, курсів<select id="limit"><option>5000</option><option>10000</option><option>50000</option><option>100000</option><option>300000</option></select></label>
+  </section>
+  <section class="panel ringbox">
+    <h2>Кільце хешування</h2>
+    <svg id="ring" viewBox="0 0 320 320" role="img" aria-label="Розподіл ключів між трьома шардами"></svg>
+    <div id="nodes" class="nodes"></div>
+  </section>
+  <section class="panel queues"><h2>Черги перед базами</h2><div id="queues"></div><p class="foot" id="queuefoot"></p></section>
+  <section class="panel chart"><h2>Швидкість запису у вузли, документів за секунду</h2><div id="c-rate" class="plot"></div></section>
+  <section class="panel chart"><h2>Документи в чергах вузлів</h2><div id="c-queue" class="plot"></div></section>
+  <section class="panel services"><h2>Складові</h2><ul id="services"></ul></section>
+  <section class="panel reads"><h2>Читання за останні 10 секунд</h2><table id="reads"></table><h2>Кеш пошуку</h2><div id="cache"></div></section>
+  <section class="panel feed"><h2>Щойно записано</h2><ul id="feed"></ul></section>
+  <section class="panel searches"><h2>Останні пошукові запити</h2><table id="searches"></table></section>
+</main>
+
+<dialog id="course"><div id="coursebody"></div></dialog>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>
