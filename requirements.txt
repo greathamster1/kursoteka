@@ -1,0 +1,18 @@
+fastapi==0.168.2
+uvicorn==0.58.0
+uvloop==0.24.0; sys_platform != "win32"
+httptools==0.9.0
+httpx==0.29.0
+pydantic==2.14.4
+orjson==3.13.0
+PyYAML==6.0.5
+pymongo==4.20.3
+redis==8.2.1
+hiredis==3.5.0
+opensearch-py[async]==3.2.0
+falkordb==1.8.2
+pymorphy3==2.0.6
+pymorphy3-dicts-uk==2.4.1.1.1663094765
+setuptools==84.2.1
+pytest==9.2.0
+pytest-asyncio==1.5.0

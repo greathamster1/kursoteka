@@ -1,0 +1,110 @@
+# Запуск:  docker compose up -d --build      Інтерфейс:  http://localhost:8000
+# Зупинка: docker compose down               Разом із даними: docker compose down -v
+
+name: kursoteka
+
+x-mongo: &mongo
+  image: mongo:8.0
+  command: mongod --bind_ip_all --wiredTigerCacheSizeGB ${MONGO_CACHE_GB:-0.5} --wiredTigerCollectionBlockCompressor zstd
+  mem_limit: 1100m
+  restart: unless-stopped
+
+x-app: &app
+  build: .
+  image: kursoteka-app
+  restart: unless-stopped
+  stop_grace_period: 20s
+  volumes: ["./var:/app/var"]
+  environment: &env
+    QUEUE_LIMIT: ${QUEUE_LIMIT:-100000}
+    REPLICATION: ${REPLICATION:-2}
+    LOG_LEVEL: ${LOG_LEVEL:-}
+    TZ: EET-2EEST,M3.5.0/3,M10.5.0/4   # київський час у журналах
+
+services:
+  # ---- бази даних ----
+  mongo1: { <<: *mongo, volumes: ["mongo1:/data/db"] }
+  mongo2: { <<: *mongo, volumes: ["mongo2:/data/db"] }
+  mongo3: { <<: *mongo, volumes: ["mongo3:/data/db"] }
+
+  opensearch:
+    image: opensearchproject/opensearch:3.9.0
+    environment:
+      discovery.type: single-node
+      action.auto_create_index: "false"   # індекс створює лише застосунок, зі своєю схемою полів
+      DISABLE_SECURITY_PLUGIN: "true"
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      DISABLE_PERFORMANCE_ANALYZER_AGENT_CLI: "true"
+      OPENSEARCH_JAVA_OPTS: -Xms512m -Xmx512m
+    volumes: ["opensearch:/usr/share/opensearch/data"]
+    mem_limit: 1400m
+    restart: unless-stopped
+
+  graph:
+    image: falkordb/falkordb:v4.22.1
+    environment:
+      REDIS_ARGS: --save 60 1 --appendonly yes --auto-aof-rewrite-min-size 4mb   # короткий журнал = швидкий старт
+      BROWSER: "0"
+    volumes: ["graph:/var/lib/falkordb/data"]
+    mem_limit: 900m
+    restart: unless-stopped
+
+  # Черга і кеш — окремі Redis: вимкнення кешу не має зачіпати запис, а кеш не повинен витісняти чергу.
+  queue:
+    image: redis:8-alpine
+    command: redis-server --protected-mode no --appendonly yes --appendfsync everysec --maxmemory 700mb --maxmemory-policy noeviction
+    volumes: ["queue:/data"]
+    mem_limit: 900m
+    restart: unless-stopped
+
+  cache:
+    image: redis:8-alpine
+    command: redis-server --protected-mode no --save "" --maxmemory 128mb --maxmemory-policy allkeys-lru
+    mem_limit: 200m
+    restart: unless-stopped
+
+  # ---- застосунок ----
+  backend:
+    <<: *app
+    environment: { <<: *env, SERVICE: backend }
+    command: uvicorn app.api:app --host 0.0.0.0 --port 8000 --no-access-log --log-level warning --timeout-graceful-shutdown 2
+    ports: ["${PORT:-8000}:8000"]
+
+  ingest:
+    <<: *app
+    environment: { <<: *env, SERVICE: ingest }
+    command: uvicorn app.ingest_api:app --host 0.0.0.0 --port 8001 --no-access-log --log-level warning --timeout-graceful-shutdown 2
+
+  writer:
+    <<: *app
+    environment: { <<: *env, SERVICE: writer }
+    command: python -m app.writer
+
+  loadgen:
+    <<: *app
+    environment: { <<: *env, SERVICE: loadgen }
+    command: python -m app.loadgen
+
+  # ---- інструменти: docker compose run --rm tests | docker compose run --rm tools --help ----
+  tests:
+    <<: *app
+    restart: "no"
+    profiles: [tools]
+    environment: { <<: *env, SERVICE: tests }
+    command: pytest -v
+
+  tools:
+    <<: *app
+    restart: "no"
+    profiles: [tools]
+    environment: { <<: *env, SERVICE: tools }
+    entrypoint: python -m app.tools
+
+  bench:
+    <<: *app
+    restart: "no"
+    profiles: [tools]
+    environment: { <<: *env, SERVICE: tools }
+    entrypoint: python -m
+
+volumes: { mongo1: , mongo2: , mongo3: , opensearch: , graph: , queue: }
